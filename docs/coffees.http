@@ -1,0 +1,47 @@
+@baseUrl = http://localhost:3000
+
+### 1. ทดสอบสถานะเซิร์ฟเวอร์
+GET {{baseUrl}}/api/hello
+
+### 2. ดึงเมนูกาแฟทั้งหมด
+GET {{baseUrl}}/api/coffees
+
+### 3. กรองเฉพาะเมนูเย็นที่พร้อมขาย
+GET {{baseUrl}}/api/coffees?type=iced&available=true
+
+### 4. ดึงเมนูตาม id (200 OK)
+GET {{baseUrl}}/api/coffees/1
+
+### 5. ดึงเมนูที่ไม่มีอยู่ (404 Not Found)
+GET {{baseUrl}}/api/coffees/999
+
+### 6. เพิ่มเมนูใหม่ (201 Created)
+POST {{baseUrl}}/api/coffees
+Content-Type: application/json
+
+{
+  "name": "Matcha Latte",
+  "price": 80,
+  "type": "iced",
+  "available": true
+}
+
+### 7. เพิ่มเมนูที่ข้อมูลไม่ครบ (400 Bad Request)
+POST {{baseUrl}}/api/coffees
+Content-Type: application/json
+
+{
+  "name": "Incomplete Coffee"
+}
+
+### 8. แก้ไขเมนู (200 OK)
+PATCH {{baseUrl}}/api/coffees/1
+Content-Type: application/json
+
+{
+  "price": 55,
+  "available": true
+}
+
+### 9. ลบเมนูที่เพิ่งสร้าง (204 No Content)
+DELETE {{baseUrl}}/api/coffees/6

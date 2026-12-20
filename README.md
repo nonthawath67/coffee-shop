@@ -28,3 +28,15 @@ npm start
 ```bash
 npm run typecheck
 ```
+
+## Lab 4: Coffee Shop API ในหน่วยความจำ (`server/`)
+
+```bash
+cd server
+npm install
+npm start       # รัน API ที่ http://localhost:3000
+npm test        # รัน Vitest
+npm run typecheck
+```
+
+ไฟล์ทดสอบ REST Client อยู่ที่ `docs/coffees.http`
