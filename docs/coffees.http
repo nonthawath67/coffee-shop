@@ -43,5 +43,13 @@ Content-Type: application/json
   "available": true
 }
 
+### 8.1 แก้ไข available เป็น false (200 OK)
+PATCH {{baseUrl}}/api/coffees/1
+Content-Type: application/json
+
+{
+  "available": false
+}
+
 ### 9. ลบเมนูที่เพิ่งสร้าง (204 No Content)
 DELETE {{baseUrl}}/api/coffees/6
