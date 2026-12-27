@@ -108,6 +108,22 @@ describe('/api/coffees', () => {
     expect(badType.status).toBe(400)
   })
 
+  it('POST ไม่ส่ง description และ available จะใช้ค่าเริ่มต้น', async () => {
+    const res = await sendJson('POST', '/api/coffees', {
+      name: 'Flat White',
+      price: 65,
+      type: 'hot',
+    })
+    expect(res.status).toBe(201)
+    expect(await res.json()).toMatchObject({
+      name: 'Flat White',
+      price: 65,
+      type: 'hot',
+      description: '',
+      available: true,
+    })
+  })
+
   it('PATCH และ DELETE เมนูที่ไม่มีอยู่ได้ 404', async () => {
     expect((await sendJson('PATCH', '/api/coffees/999', { price: 90 })).status).toBe(404)
     expect((await app.request('/api/coffees/999', { method: 'DELETE' })).status).toBe(404)

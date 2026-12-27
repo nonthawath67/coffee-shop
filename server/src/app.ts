@@ -72,7 +72,7 @@ app.post('/api/coffees', async (c) => {
     return c.json({ error: 'รูปแบบข้อมูล JSON ไม่ถูกต้อง' }, 400)
   }
 
-  const { name, price, type, available } = body
+  const { name, price, type, description, available } = body
 
   if (typeof name !== 'string' || name.trim() === '') {
     return c.json({ error: 'กรุณาระบุชื่อเมนู (name)' }, 400)
@@ -83,6 +83,9 @@ app.post('/api/coffees', async (c) => {
   if (!isCoffeeType(type)) {
     return c.json({ error: 'ประเภท (type) ต้องเป็น hot, iced หรือ frappe' }, 400)
   }
+  if (description !== undefined && typeof description !== 'string') {
+    return c.json({ error: 'description ต้องเป็นข้อความ (string)' }, 400)
+  }
   if (available !== undefined && typeof available !== 'boolean') {
     return c.json({ error: 'available ต้องเป็น boolean (true/false)' }, 400)
   }
@@ -92,6 +95,7 @@ app.post('/api/coffees', async (c) => {
     name: name.trim(),
     price,
     type,
+    description: description ?? '',
     available: available ?? true,
   }
 
@@ -125,6 +129,7 @@ app.patch('/api/coffees/:id', async (c) => {
   let updatedName = current.name
   let updatedPrice = current.price
   let updatedType = current.type
+  let updatedDescription = current.description
   let updatedAvailable = current.available
 
   if ('name' in body) {
@@ -148,6 +153,13 @@ app.patch('/api/coffees/:id', async (c) => {
     updatedType = body.type
   }
 
+  if ('description' in body && body.description !== undefined) {
+    if (typeof body.description !== 'string') {
+      return c.json({ error: 'description ต้องเป็นข้อความ (string)' }, 400)
+    }
+    updatedDescription = body.description
+  }
+
   if ('available' in body) {
     if (typeof body.available !== 'boolean') {
       return c.json({ error: 'available ต้องเป็น boolean (true/false)' }, 400)
@@ -160,6 +172,7 @@ app.patch('/api/coffees/:id', async (c) => {
     name: updatedName,
     price: updatedPrice,
     type: updatedType,
+    description: updatedDescription,
     available: updatedAvailable,
   }
 
